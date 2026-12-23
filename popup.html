@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HushCrowd</title>
+<style>
+  :root { color-scheme: dark; }
+  body { width: 270px; margin: 0; padding: 18px; background: #17131f; color: #f4effa; font: 14px/1.4 system-ui, sans-serif; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 16px; margin: 0; }
+  #enabled { appearance: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: #4b4359; cursor: pointer; position: relative; transition: background .15s; }
+  #enabled::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+  #enabled:checked { background: #ff9d3c; }
+  #enabled:checked::after { left: 23px; }
+  :focus-visible { outline: 2px solid #ffc88f; outline-offset: 3px; }
+  .strength { margin-top: 20px; }
+  #strength { width: 100%; margin: 10px 0 2px; accent-color: #ff9d3c; cursor: pointer; }
+  .hint { color: #b5aac4; font-size: 12px; }
+  #status { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #352d42; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <h1>HushCrowd</h1>
+    <input type="checkbox" id="enabled" role="switch" aria-label="Clean crowd noise">
+  </div>
+  <div class="strength">
+    <div class="row"><label for="strength">Crowd removal</label><b id="value"></b></div>
+    <input type="range" id="strength" min="0" max="100" step="5">
+    <div class="row hint"><span>Keep some crowd</span><span>Band only</span></div>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="hint" id="version"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
